@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Pratyay &amp; Piu — Wedding Invitation</title>
+  <meta name="description" content="Together with their families, Pratyay & Piu invite you to celebrate their wedding on 12 February 2027." />
+  <meta property="og:title" content="Pratyay &amp; Piu — Wedding Invitation" />
+  <meta property="og:description" content="Save the Date: Friday, 12 February 2027" />
+  <meta property="og:type" content="website" />
+
+  <!-- Luxury Invitation Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+
+  <!-- Ambient Falling Petals Canvas -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fullscreen Flying Lovebirds Overlay Canvas (for Tales of Two Lovebirds reveal) -->
+  <canvas id="birds-canvas" aria-hidden="true"></canvas>
+
+  <!-- Continuous Wedding Background Song (loops forever; pauses only during lovebirds video) -->
+  <audio id="wedding-audio" src="assets/wedding-song.mp3" loop preload="auto" aria-hidden="true"></audio>
+
+  <!-- Subtle Floating Bottom-Left Audio Pill (mirrors video UI) -->
+  <button id="audio-toggle" class="audio-pill hidden" type="button" aria-label="Toggle wedding music">
+    <span class="audio-bars" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+    <span id="audio-label">MUSIC ON</span>
+  </button>
+
+  <!-- Subtle Floating Bottom-Right Side Switcher Pill -->
+  <button id="side-switch-pill" class="side-pill hidden" type="button" aria-label="Switch between Groom's side and Bride's side">
+    <span id="side-pill-label">BRIDE&rsquo;S SIDE</span>
+    <span class="side-pill-icon" aria-hidden="true">&#8644;</span>
+  </button>
+
+  <!-- =========================================================
+       STAGE 1: EMBOSSED SAGE-GREEN DOUBLE DOORS ("TAP TO OPEN")
+       ========================================================= -->
+  <section id="envelope-gate" class="envelope-gate" aria-label="Open wedding invitation">
+    <div class="gate-door gate-door-left">
+      <div class="door-texture"></div>
+      <div class="door-edge-trim"></div>
+    </div>
+    <div class="gate-door gate-door-right">
+      <div class="door-texture"></div>
+      <div class="door-edge-trim"></div>
+    </div>
+
+    <!-- Center vertical rose-gold ribbon seam -->
+    <div class="gate-seam"></div>
+
+    <!-- Ornate Mughal Scalloped Ivory & Rose-Gold Plaque -->
+    <button id="tap-to-open-btn" class="gate-plaque" type="button" aria-label="Tap to open invitation">
+      <svg class="plaque-svg" viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="plaqueCream" x1="0" y1="0" x2="0" y2="220" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fffdf9" />
+            <stop offset="55%" stop-color="#f7efe5" />
+            <stop offset="100%" stop-color="#efe2d4" />
+          </linearGradient>
+          <linearGradient id="roseGoldGrad" x1="0" y1="0" x2="360" y2="220" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#d8b498" />
+            <stop offset="50%" stop-color="#f1dcc8" />
+            <stop offset="100%" stop-color="#b98e71" />
+          </linearGradient>
+          <filter id="plaqueShadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#3c4b39" flood-opacity="0.28" />
+          </filter>
+        </defs>
+        <!-- Outer scalloped royal bracket shape -->
+        <path
+          filter="url(#plaqueShadow)"
+          d="M180 12
+             C202 12, 214 28, 228 32
+             C252 38, 276 34, 294 50
+             C312 66, 314 90, 336 102
+             C346 107, 346 113, 336 118
+             C314 130, 312 154, 294 170
+             C276 186, 252 182, 228 188
+             C214 192, 202 208, 180 208
+             C158 208, 146 192, 132 188
+             C108 182, 84 186, 66 170
+             C48 154, 46 130, 24 118
+             C14 113, 14 107, 24 102
+             C46 90, 48 66, 66 50
+             C84 34, 108 38, 132 32
+             C146 28, 158 12, 180 12Z"
+          fill="url(#plaqueCream)"
+          stroke="url(#roseGoldGrad)"
+          stroke-width="2.6"
+        />
+        <!-- Inner delicate scalloped hairline -->
+        <path
+          d="M180 24
+             C198 24, 209 38, 222 41
+             C244 47, 266 44, 282 58
+             C298 72, 300 94, 319 105
+             C326 109, 326 111, 319 115
+             C300 126, 298 148, 282 162
+             C266 176, 244 173, 222 179
+             C209 182, 198 196, 180 196
+             C162 196, 151 182, 138 179
+             C116 173, 94 176, 78 162
+             C62 148, 60 126, 41 115
+             C34 111, 34 109, 41 105
+             C60 94, 62 72, 78 58
+             C94 44, 116 47, 138 41
+             C151 38, 162 24, 180 24Z"
+          fill="none"
+          stroke="#d4ae94"
+          stroke-width="1"
+          stroke-opacity="0.8"
+        />
+      </svg>
+      <span class="plaque-label">TAP TO OPEN</span>
+    </button>
+
+    <button id="skip-intro-gate" class="skip-pill" type="button">SKIP INTRO</button>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2: IVORY SILK CURTAIN REVEAL OVERLAY
+       ========================================================= -->
+  <div id="curtain-stage" class="curtain-stage" aria-hidden="true">
+    <div class="curtain-valance"></div>
+    <div class="curtain-panel curtain-left">
+      <div class="curtain-fold"></div>
+      <div class="curtain-fold"></div>
+      <div class="curtain-fold"></div>
+      <div class="curtain-fold"></div>
+      <div class="curtain-gold-edge"></div>
+    </div>
+    <div class="curtain-panel curtain-right">
+      <div class="curtain-fold"></div>
+      <div class="curtain-fold"></div>
+      <div class="curtain-fold"></div>
+      <div class="curtain-fold"></div>
+      <div class="curtain-gold-edge"></div>
+    </div>
+
+    <!-- GROOM / BRIDE SIDE SELECTOR (appears after sage doors open, before curtains part) -->
+    <div id="side-chooser" class="side-chooser" role="dialog" aria-modal="true" aria-labelledby="side-chooser-title">
+      <div class="side-chooser-card">
+        <div class="side-chooser-inner">
+          <p class="side-eyebrow">WELCOME TO OUR CELEBRATION</p>
+          <h2 id="side-chooser-title" class="side-script-title">Whose Guest<br />Are You?</h2>
+          <p class="side-sub">Please choose your side to open the invitation</p>
+
+          <div class="side-options">
+            <button type="button" class="side-choice-btn" data-side="groom">
+              <span class="sc-badge">GROOM&rsquo;S SIDE</span>
+              <span class="sc-name">Pratyay</span>
+              <span class="sc-date">Sunday, 14 Feb 2027 &bull; Reception</span>
+            </button>
+            <button type="button" class="side-choice-btn" data-side="bride">
+              <span class="sc-badge">BRIDE&rsquo;S SIDE</span>
+              <span class="sc-name">Piu</span>
+              <span class="sc-date">Friday, 12 Feb 2027 &bull; Wedding</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button id="skip-intro-curtain" class="skip-pill" type="button">SKIP INTRO</button>
+  </div>
+
+  <!-- =========================================================
+       MAIN SCROLLABLE WEDDING INVITATION EXPERIENCE
+       ========================================================= -->
+  <main id="invite-main" class="invite-main" aria-label="Pratyay and Piu Wedding Invitation">
+
+    <!-- SECTION 1: HERO GARDEN COURTYARD -->
+    <section id="hero" class="hero-section">
+      <div class="hero-bg" role="img" aria-label="Royal garden courtyard with marble fountain and roses"></div>
+      <!-- Soft permanent draped corner curtains -->
+      <div class="hero-drape hero-drape-left" aria-hidden="true"></div>
+      <div class="hero-drape hero-drape-right" aria-hidden="true"></div>
+      <div class="hero-top-glow" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow" id="hero-eyebrow">Together with their families</p>
+        <h1 class="hero-names">
+          <span class="script-name" id="hero-groom">Pratyay</span>
+          <span class="script-amp">&amp;</span>
+          <span class="script-name" id="hero-bride">Piu</span>
+        </h1>
+        <p class="hero-subtitle" id="hero-subtitle">INVITE YOU TO CELEBRATE<br />THEIR WEDDING &amp; RECEPTION</p>
+      </div>
+
+      <div class="hero-bottom-fade" aria-hidden="true"></div>
+      <a href="#formal-invite" class="scroll-cue" aria-label="Scroll down to read invitation">
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- Hanging Floral Latkans Transition (matches video 00:08 - 00:10) -->
+    <div class="latkan-strip" aria-hidden="true">
+      <img src="assets/floral-latkan.jpg" alt="" class="latkan latkan-1" />
+      <img src="assets/floral-latkan.jpg" alt="" class="latkan latkan-2" />
+      <img src="assets/floral-latkan.jpg" alt="" class="latkan latkan-3" />
+      <img src="assets/floral-latkan.jpg" alt="" class="latkan latkan-4" />
+    </div>
+
+    <!-- SECTION 2: FORMAL INVITATION CARD -->
+    <section id="formal-invite" class="invite-section reveal">
+      <div class="royal-card scalloped-card">
+        <div class="card-inner-border">
+          <!-- Ganesha Emblem -->
+          <div class="ganesha-block">
+            <svg class="ganesha-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M32 6C29 10 28 14 32 16C36 14 35 10 32 6Z" fill="#b9935a" />
+              <path d="M22 18C26 15 38 15 42 18C44 20 44 24 41 26C48 25 52 30 50 37C48 43 42 45 38 41C36 45 37 50 42 52C44 53 43 56 39 56C33 56 30 50 30 43C26 44 21 43 17 39C13 35 14 27 20 26C19 23 19 20 22 18Z" stroke="#b9935a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              <path d="M26 24C29 22 35 22 38 24" stroke="#b9935a" stroke-width="1.4" stroke-linecap="round" />
+              <circle cx="32" cy="21" r="1.4" fill="#b9935a" />
+              <path d="M32 27C30 30 29 36 32 42" stroke="#b9935a" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+            <p class="mantra" id="invite-mantra">Om Shree Ganeshaya Namah</p>
+          </div>
+
+          <p class="invite-lead" id="invite-lead">
+            With the divine blessings of Lord Ganesha,<br />
+            we request the honour of your presence<br />
+            at the celebration of
+          </p>
+
+          <div class="invite-couple">
+            <h2 class="invite-person-name" id="invite-groom">Pratyay</h2>
+            <p class="invite-parents" id="invite-groom-parents">A-9/37, Near Vidyasagar Udyan, Kalyani &ndash; 741235</p>
+
+            <div class="invite-amp-wrap">
+              <span class="orn-line"></span>
+              <span class="invite-amp">&amp;</span>
+              <span class="orn-line"></span>
+            </div>
+
+            <h2 class="invite-person-name" id="invite-bride">Piu</h2>
+            <p class="invite-parents" id="invite-bride-parents">2/1 Ashok Sen Nagar, Ghola, Panihati</p>
+          </div>
+
+          <div class="invite-date-block">
+            <p class="invite-date" id="invite-date">Friday, 12 February 2027</p>
+            <p class="invite-time" id="invite-time">11:30 pm</p>
+            <p class="invite-venue">
+              <a id="invite-venue" class="venue-link" href="https://share.google/mcjhUWPsJCcA0BIVz" target="_blank" rel="noopener">
+                Udayan Banquet, Kathghola, Sodepur
+              </a>
+            </p>
+          </div>
+
+          <div class="card-flourish" aria-hidden="true">
+            <span></span><i>✦</i><span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE SCRATCH TO REVEAL HEART -->
+    <section id="scratch-section" class="scratch-section reveal">
+      <p class="eyebrow-caps">SAVE THE DATE</p>
+      <h2 class="section-script-title">Scratch to Reveal</h2>
+
+      <div class="heart-stage">
+        <!-- Double rose-gold scalloped heart frame SVG -->
+        <svg class="heart-frame-svg" viewBox="0 0 340 310" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M170 286C170 286 30 198 30 104C30 56 68 24 110 24C138 24 159 38 170 59C181 38 202 24 230 24C272 24 310 56 310 104C310 198 170 286 170 286Z" stroke="#d5b396" stroke-width="1.5" />
+          <path d="M170 274C170 274 42 191 42 104C42 63 75 35 111 35C137 35 157 48 170 69C183 48 203 35 229 35C265 35 298 63 298 104C298 191 170 274 170 274Z" stroke="#c3a06f" stroke-width="1" stroke-opacity="0.7" />
+        </svg>
+
+        <!-- Masked Heart Container -->
+        <div class="heart-clip" id="heart-clip">
+          <!-- Revealed content underneath -->
+          <div class="heart-reveal-content">
+            <span class="reveal-day" id="scratch-day">12</span>
+            <span class="reveal-month" id="scratch-month">February</span>
+            <span class="reveal-year" id="scratch-year">2027</span>
+          </div>
+
+          <!-- Scratchable Sage-Green Foil Canvas -->
+          <canvas id="scratch-canvas" width="320" height="292" aria-label="Scratch this heart to reveal the wedding date"></canvas>
+
+          <!-- Animated Pointer Hint (matches video 00:13) -->
+          <div id="scratch-hint" class="scratch-hint" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="22" cy="14" r="9" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.85" />
+              <path d="M20 14V30L16 26.5C14.7 25.3 12.8 25.5 12 27C11.4 28.2 11.7 29.7 12.7 30.6L21.5 39C22.8 40.3 24.5 41 26.4 41H30C33.9 41 37 37.9 37 34V24.5C37 22.8 35.7 21.5 34 21.5C33.1 21.5 32.3 21.9 31.8 22.5C31.4 21.1 30.1 20 28.5 20C27.5 20 26.6 20.5 26 21.2C25.5 20 24.4 19.2 23 19.2V14C23 12.3 21.7 11 20 11C18.3 11 17 12.3 17 14" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <button id="scratch-reset-note" class="scratch-helper" type="button">Swipe across the heart to reveal the date</button>
+    </section>
+
+    <!-- SECTION 4: THE CELEBRATIONS -->
+    <section id="celebrations" class="celebrations-section">
+      <div class="section-header reveal">
+        <p class="eyebrow-caps">WEDDING ITINERARY</p>
+        <h2 class="section-script-title">The Celebrations</h2>
+      </div>
+
+      <div id="events-list" class="events-list">
+        <!-- Populated cleanly from CONFIG.events in script.js -->
+      </div>
+
+      <!-- Quick Google Maps Directions Bar -->
+      <div class="quick-maps-card reveal">
+        <p class="eyebrow-caps quick-maps-eyebrow">QUICK DIRECTIONS</p>
+        <div class="quick-maps-grid">
+          <a href="https://share.google/mcjhUWPsJCcA0BIVz" target="_blank" rel="noopener" class="quick-map-pill">
+            <span class="qm-dot"></span>
+            <span class="qm-label">Wedding Venue</span>
+            <span class="qm-sub">Udayan Banquet</span>
+          </a>
+          <a href="https://share.google/rf56jVCszsFcRwtwM" target="_blank" rel="noopener" class="quick-map-pill">
+            <span class="qm-dot"></span>
+            <span class="qm-label">Reception Venue</span>
+            <span class="qm-sub">Tap for Directions</span>
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=A-9%2F37+Near+Vidyasagar+Udyan+Kalyani+741235" target="_blank" rel="noopener" class="quick-map-pill">
+            <span class="qm-dot"></span>
+            <span class="qm-label">Pratyay&rsquo;s Residence</span>
+            <span class="qm-sub">Kalyani &ndash; 741235</span>
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=2%2F1+Ashok+Sen+Nagar+Ghola+Panihati" target="_blank" rel="noopener" class="quick-map-pill">
+            <span class="qm-dot"></span>
+            <span class="qm-label">Piu&rsquo;s Residence</span>
+            <span class="qm-sub">Ghola, Panihati</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: COUNTDOWN TO OUR FOREVER -->
+    <section id="countdown-section" class="countdown-section reveal">
+      <p class="eyebrow-caps">COUNTING DOWN TO</p>
+      <h2 class="section-script-title">Our Forever</h2>
+
+      <div class="countdown-grid" role="timer" aria-live="polite">
+        <div class="arch-tile">
+          <div class="arch-tile-inner">
+            <span class="cd-num" id="cd-days">00</span>
+            <span class="cd-label">DAYS</span>
+          </div>
+        </div>
+        <div class="arch-tile">
+          <div class="arch-tile-inner">
+            <span class="cd-num" id="cd-hours">00</span>
+            <span class="cd-label">HRS</span>
+          </div>
+        </div>
+        <div class="arch-tile">
+          <div class="arch-tile-inner">
+            <span class="cd-num" id="cd-mins">00</span>
+            <span class="cd-label">MINS</span>
+          </div>
+        </div>
+        <div class="arch-tile">
+          <div class="arch-tile-inner">
+            <span class="cd-num" id="cd-secs">00</span>
+            <span class="cd-label">SECS</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="countdown-caption">Until we say &ldquo;I do&rdquo;</p>
+    </section>
+
+    <!-- SECTION 6: TALES OF TWO LOVEBIRDS (ROMANTIC NATURE REVEAL) -->
+    <section id="moments-section" class="moments-section lovebirds-section reveal">
+      <!-- Golden-hour sunlit rays & drifting fireflies backdrop -->
+      <div class="nature-sunbeams" aria-hidden="true"></div>
+      <div class="nature-fireflies" id="nature-fireflies" aria-hidden="true"></div>
+
+      <!-- Perched Lovebirds Branch Emblem -->
+      <div class="lovebirds-perch" aria-hidden="true">
+        <svg class="perch-svg" viewBox="0 0 220 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Graceful olive & rose branch -->
+          <path d="M18 58 Q75 46, 112 49 Q152 52, 202 38" stroke="#7d8e6b" stroke-width="2" stroke-linecap="round"/>
+          <!-- Small leaves -->
+          <path d="M48 53 Q38 42, 46 37 Q54 42, 48 53Z" fill="#9fb293"/>
+          <path d="M64 51 Q61 60, 70 62 Q74 55, 64 51Z" fill="#8ea383"/>
+          <path d="M156 49 Q164 38, 173 41 Q168 50, 156 49Z" fill="#9fb293"/>
+          <path d="M178 44 Q182 54, 192 52 Q190 44, 178 44Z" fill="#8ea383"/>
+          <!-- Tiny blush blossom buds -->
+          <circle cx="32" cy="55" r="4" fill="#e9bfb5"/>
+          <circle cx="192" cy="39" r="3.5" fill="#e9bfb5"/>
+          <circle cx="112" cy="51" r="3" fill="#f1d2c7"/>
+          <!-- Left lovebird facing right -->
+          <g class="perched-bird left-bird">
+            <path d="M97 48 C89 48, 82 42, 83 34 C83 26, 90 21, 98 22 C104 23, 108 27, 108 32 L112 31 L108 36 C108 43, 103 48, 97 48Z" fill="#fffaf3" stroke="#bfa074" stroke-width="1.2"/>
+            <path d="M84 40 L72 47 L79 49 L89 45Z" fill="#f3e6d6" stroke="#bfa074" stroke-width="1"/>
+            <path d="M88 34 Q95 30, 101 37 Q94 42, 88 34Z" fill="#e8cfc1" opacity="0.8"/>
+            <circle cx="102" cy="29" r="1.4" fill="#5c4d3c"/>
+          </g>
+          <!-- Right lovebird facing left -->
+          <g class="perched-bird right-bird">
+            <path d="M126 48 C134 48, 141 42, 140 34 C140 26, 133 21, 125 22 C119 23, 115 27, 115 32 L111 31 L115 36 C115 43, 120 48, 126 48Z" fill="#fffaf3" stroke="#bfa074" stroke-width="1.2"/>
+            <path d="M139 40 L151 47 L144 49 L134 45Z" fill="#f3e6d6" stroke="#bfa074" stroke-width="1"/>
+            <path d="M135 34 Q128 30, 122 37 Q129 42, 135 34Z" fill="#dbe6d4" opacity="0.85"/>
+            <circle cx="121" cy="29" r="1.4" fill="#5c4d3c"/>
+          </g>
+          <!-- Floating tiny heart between the two birds -->
+          <path class="perch-heart" d="M111.5 18 C111.5 18 105 13.8 105 9.8 C105 7.5 106.8 6 108.8 6 C110 6 111 6.7 111.5 7.7 C112 6.7 113 6 114.2 6 C116.2 6 118 7.5 118 9.8 C118 13.8 111.5 18 111.5 18Z" fill="#df9b95"/>
+        </svg>
+      </div>
+
+      <p class="eyebrow-caps">A JOURNEY OF LOVE</p>
+      <h2 class="section-script-title lovebirds-title">Tales of Two Lovebirds</h2>
+      <p class="lovebirds-quote">&ldquo;Two souls, one heart &mdash; flying home to each other.&rdquo;</p>
+
+      <div class="lovebirds-stage" id="lovebirds-stage">
+        <!-- Delicate fluttering butterflies around the frame -->
+        <span class="butterfly bf-left" aria-hidden="true">
+          <svg viewBox="0 0 32 24" fill="none">
+            <path d="M16 12 C11 2, 1 3, 2 11 C3 16, 11 17, 16 13Z" fill="#f2cbc2" opacity="0.85"/>
+            <path d="M16 13 C12 18, 6 22, 9 23 C13 24, 15 19, 16 14Z" fill="#e9b4a8" opacity="0.8"/>
+            <path d="M16 12 C21 2, 31 3, 30 11 C29 16, 21 17, 16 13Z" fill="#f2cbc2" opacity="0.85"/>
+            <path d="M16 13 C20 18, 26 22, 23 23 C19 24, 17 19, 16 14Z" fill="#e9b4a8" opacity="0.8"/>
+            <ellipse cx="16" cy="13" rx="1.1" ry="5" fill="#9a7b56"/>
+          </svg>
+        </span>
+        <span class="butterfly bf-right" aria-hidden="true">
+          <svg viewBox="0 0 32 24" fill="none">
+            <path d="M16 12 C11 2, 1 3, 2 11 C3 16, 11 17, 16 13Z" fill="#dfead6" opacity="0.9"/>
+            <path d="M16 13 C12 18, 6 22, 9 23 C13 24, 15 19, 16 14Z" fill="#c7d8bb" opacity="0.85"/>
+            <path d="M16 12 C21 2, 31 3, 30 11 C29 16, 21 17, 16 13Z" fill="#dfead6" opacity="0.9"/>
+            <path d="M16 13 C20 18, 26 22, 23 23 C19 24, 17 19, 16 14Z" fill="#c7d8bb" opacity="0.85"/>
+            <ellipse cx="16" cy="13" rx="1.1" ry="5" fill="#8b7655"/>
+          </svg>
+        </span>
+
+        <div class="moments-carousel-wrap lovebirds-carousel">
+          <div class="ornate-photo-frame lovebirds-frame lovebirds-video-frame" id="gallery-viewport">
+            <div class="frame-gold-trim">
+              <video
+                id="lovebirds-video"
+                class="lovebirds-video"
+                src="assets/tales-of-two-lovebirds.mp4"
+                poster="assets/lovebirds-poster.jpg"
+                playsinline
+                preload="metadata"
+                controls
+              ></video>
+
+              <!-- Romantic Play Overlay (shown before play / while paused) -->
+              <button type="button" id="video-play-overlay" class="video-play-overlay" aria-label="Play Tales of Two Lovebirds video">
+                <span class="play-ring">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.5v13l11-6.5-11-6.5z" />
+                  </svg>
+                </span>
+                <span class="play-hint-label">TAP TO PLAY OUR STORY</span>
+              </button>
+
+              <!-- Soft botanical mist curtain that parts magically while birds fly out -->
+              <div class="mist-curtain mist-left" aria-hidden="true"></div>
+              <div class="mist-curtain mist-right" aria-hidden="true"></div>
+              <div class="frame-shimmer" aria-hidden="true"></div>
+            </div>
+
+            <!-- Decorative gold corner flourishes -->
+            <span class="frame-corner fc-tl" aria-hidden="true"></span>
+            <span class="frame-corner fc-tr" aria-hidden="true"></span>
+            <span class="frame-corner fc-bl" aria-hidden="true"></span>
+            <span class="frame-corner fc-br" aria-hidden="true"></span>
+
+            <!-- Corner blush rose sprigs -->
+            <span class="frame-floral-accent ffa-tl" aria-hidden="true">&#10047;</span>
+            <span class="frame-floral-accent ffa-br" aria-hidden="true">&#10047;</span>
+          </div>
+        </div>
+
+        <!-- Romantic caption ribbon -->
+        <div class="lovebirds-caption">
+          <span class="lb-cap-title" id="gallery-caption-title">Pratyay &amp; Piu</span>
+          <span class="lb-cap-divider" aria-hidden="true">&bull;</span>
+          <span class="lb-cap-sub" id="gallery-caption-sub">Our Story in Motion</span>
+        </div>
+
+        <p class="video-audio-note">Background song pauses automatically while our video plays</p>
+
+        <div class="gallery-controls-row">
+          <button type="button" id="replay-birds-btn" class="replay-birds-btn" aria-label="Replay flying birds animation">
+            <span aria-hidden="true">&#10022;</span> Replay Birds
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: WILL YOU JOIN US? (RSVP FORM) -->
+    <section id="rsvp-section" class="rsvp-section reveal">
+      <div class="rsvp-header-arches" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <h2 class="section-script-title">Will You Join Us?</h2>
+      <p class="rsvp-subtitle">Your presence would make our day complete.</p>
+
+      <div class="royal-card rsvp-card">
+        <div class="card-inner-border">
+          <form id="rsvp-form" novalidate>
+            <div class="form-field">
+              <label for="rsvp-name">YOUR NAME</label>
+              <input type="text" id="rsvp-name" name="name" placeholder="Full Name" required />
+            </div>
+
+            <div class="form-field">
+              <label for="rsvp-phone">PHONE NUMBER (OPTIONAL)</label>
+              <input type="tel" id="rsvp-phone" name="phone" placeholder="+91 98765 43210" />
+            </div>
+
+            <div class="form-field">
+              <span class="field-label">WILL YOU BE ATTENDING?</span>
+              <div class="attendance-toggle" role="radiogroup" aria-label="Attendance choice">
+                <button type="button" class="toggle-btn active" data-value="Joyfully accepts" aria-pressed="true">Joyfully accepts</button>
+                <button type="button" class="toggle-btn" data-value="Regretfully declines" aria-pressed="false">Regretfully declines</button>
+              </div>
+              <input type="hidden" id="rsvp-attendance" name="attendance" value="Joyfully accepts" />
+            </div>
+
+            <div class="form-field" id="guests-field">
+              <label for="rsvp-guests">NUMBER OF GUESTS</label>
+              <select id="rsvp-guests" name="guests">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5+">5+</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="rsvp-message">A MESSAGE FOR US (OPTIONAL)</label>
+              <textarea id="rsvp-message" name="message" rows="3" placeholder="Your blessings &amp; wishes..."></textarea>
+            </div>
+
+            <p id="rsvp-error" class="form-error" role="alert"></p>
+
+            <button type="submit" class="send-rsvp-btn">SEND RSVP</button>
+          </form>
+
+          <!-- Success state shown after submitting -->
+          <div id="rsvp-success" class="rsvp-success hidden" aria-live="polite">
+            <div class="success-check">✓</div>
+            <h3 class="success-script">Thank You!</h3>
+            <p id="rsvp-success-text">Your response has been saved. We can&rsquo;t wait to celebrate with you!</p>
+            <div class="success-actions">
+              <a id="rsvp-whatsapp-link" class="wa-btn" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+              <button type="button" id="rsvp-edit-btn" class="text-link-btn">Send another response</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: THANK YOU FOOTER WITH COURTYARD FADE -->
+    <footer class="closing-footer reveal">
+      <div class="closing-top-msg">
+        <div class="closing-pill" id="closing-pill">PRATYAY &amp; PIU</div>
+        <h2 class="section-script-title closing-title">Thank You</h2>
+        <p class="closing-text">For your love and blessings.<br />Can&rsquo;t wait to celebrate with you!</p>
+        <p class="closing-date-note">12 February 2027</p>
+      </div>
+      <div class="closing-courtyard-bg" role="img" aria-label="Royal garden fountain"></div>
+      <div class="closing-badge">
+        <span id="footer-monogram">P &hearts; P &bull; 12.02.2027</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

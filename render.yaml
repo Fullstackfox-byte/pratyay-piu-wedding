@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: pratyay-piu-wedding
+    runtime: static
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /assets/*.mp3
+        name: Content-Type
+        value: audio/mpeg
+      - path: /assets/*.mp4
+        name: Content-Type
+        value: video/mp4
