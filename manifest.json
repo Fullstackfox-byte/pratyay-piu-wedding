@@ -1,0 +1,17 @@
+{
+  "name": "Pratyay & Piu — Wedding Invitation",
+  "short_name": "Pratyay & Piu",
+  "description": "Together with their families, Pratyay & Piu invite you to celebrate their Wedding & Reception.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#b8c7b2",
+  "theme_color": "#8fa389",
+  "icons": [
+    {
+      "src": "assets/card-icon-512.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
