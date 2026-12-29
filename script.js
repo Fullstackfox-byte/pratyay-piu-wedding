@@ -310,7 +310,7 @@ function hydrateWeddingDetails() {
 class BiyerSanaiPlayer {
   constructor() {
     this.audio = document.getElementById("wedding-audio");
-    this.targetVol = 0.72;
+    this.targetVol = 1.0;
     this.userMuted = false;
     this.videoActive = false;
     this.started = false;
